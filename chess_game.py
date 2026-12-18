@@ -1,4 +1,4 @@
-#List for letter conversion to column
+#List for User value conversion
 columnNumber = ["a","b","c","d","e","f","g","h"]
 rowNumber = ["8","7","6","5","4","3","2","1"]
 
@@ -31,37 +31,56 @@ def Convert_Row(userRow):
         if rowNumber[row]==userRow:
             return row
 
+#Starting variables
+turn = "w"
+gameEnd = False
+
 print("--------------------------START------------------------------------")
 
 #Print starting board
 Print_Board()
 
-#Ask user for piece to move
-print("")
-userMoveInitial = input("Which piece do you want to move?(e4 format): ")
-userCol = userMoveInitial[0]
-userRow = userMoveInitial[1]
+#Loop to run until game ends.
+while gameEnd == False:
 
-#Convert user instructions
-pieceColInitial = Convert_Column(userCol)
-pieceRowInitial = Convert_Row(userRow)
+    validSquare = False
 
-#Ask user to location to move piece to
-print("")
-userMoveFinal = input("Where do you want to move the piece(e4 format): ")
-userCol = userMoveFinal[0]
-userRow = userMoveFinal[1]
+    #Verifying user input is valid
+    while validSquare == False:
 
-#Convert user instructions
-pieceColFinal = Convert_Column(userCol)
-pieceRowFinal = Convert_Row(userRow)
+        #Ask user for piece to move
+        userMoveInitial = input("Which piece do you want to move?(e4 format): ")
+        userCol = userMoveInitial[0]
+        userRow = userMoveInitial[1]
+        #Convert user instructions
+        pieceColInitial = Convert_Column(userCol)
+        pieceRowInitial = Convert_Row(userRow)
 
-#Update board with move
-if board[pieceRowFinal][pieceColFinal]=="e":
-    board[pieceRowFinal][pieceColFinal] = board[pieceRowInitial][pieceColInitial]
-    board[pieceRowInitial][pieceColInitial] = "e"
-else:
-    print("Not a legal move")
+        #Checking instruction validity
+        if board[pieceRowInitial][pieceColInitial] == "e":
+            print("Invalid operation. Try again")
+        else:
+            validSquare = True
 
-#Print board again
-Print_Board()
+    validMove = False
+
+    while validMove == False:
+        #Ask user to location to move piece to
+        userMoveFinal = input("Where do you want to move the piece(e4 format): ")
+        userCol = userMoveFinal[0]
+        userRow = userMoveFinal[1]
+        #Convert user instructions
+        pieceColFinal = Convert_Column(userCol)
+        pieceRowFinal = Convert_Row(userRow)
+
+        #Update board with move and move validity
+        if board[pieceRowFinal][pieceColFinal]=="e":
+            board[pieceRowFinal][pieceColFinal] = board[pieceRowInitial][pieceColInitial]
+            board[pieceRowInitial][pieceColInitial] = "e"
+            validMove = True
+        else:
+            print("Not a legal move")
+    
+    #Print board again
+    Print_Board()
+    print("")
