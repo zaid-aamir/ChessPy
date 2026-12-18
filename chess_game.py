@@ -44,7 +44,7 @@ userRow = userMoveInitial[1]
 
 #Convert user instructions
 pieceColInitial = Convert_Column(userCol)
-pieceRowInitial = Convert_Row(userCol)
+pieceRowInitial = Convert_Row(userRow)
 
 #Ask user to location to move piece to
 print("")
@@ -54,7 +54,7 @@ userRow = userMoveFinal[1]
 
 #Convert user instructions
 pieceColFinal = Convert_Column(userCol)
-pieceRowFinal = Convert_Row(userCol)
+pieceRowFinal = Convert_Row(userRow)
 
 #Update board with move
 if board[pieceRowFinal][pieceColFinal]=="e":
