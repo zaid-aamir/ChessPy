@@ -32,15 +32,20 @@ def Convert_Row(userRow):
             return row
 
 def Check_User_Input(userInput):
-    col = userInput[0]
-    row = userInput[1]
-    if col in columnNumber and row in rowNumber:
-        return True
+    if len(userInput) == 2:
+        #Rearrange user input
+        col = userInput[0]
+        row = userInput[1]
+        if col in columnNumber and row in rowNumber:
+            return True
+        else:
+            print("Your values are not valid")
+            return False
     else:
-        print("Your values are not valid")
+        print("Invalid input, Try again.")
         return False
-        
 
+        
 #Starting variables
 turn = "w"
 gameEnd = False
@@ -58,29 +63,36 @@ while gameEnd == False:
     #Verifying user move is valid
     while validMove == False:
 
-        #Ask user for piece to move and divide into row and column
-        userMoveInitial = input("Which piece do you want to move?(e4 format): ")
-        inputValidity = Check_User_Input(userMoveInitial)
+        inputValidity = False
 
-        if inputValidity == True:
-            #Arrange user input
-            userCol = userMoveInitial[0]
-            userRow = userMoveInitial[1]
-            #Convert user instructions into the chess board
-            pieceColInitial = Convert_Column(userCol)
-            pieceRowInitial = Convert_Row(userRow)
+        while inputValidity == False:
+            #Ask user for piece to move and divide into row and column
+            userMoveInitial = input("Which piece do you want to move?(e4 format): ")
+            inputValidity = Check_User_Input(userMoveInitial)
 
-        #Ask user the location to move the piece and validate input
-        userMoveFinal = input("Where do you want to move the piece(e4 format): ")
-        inputValidity = Check_User_Input(userMoveFinal)
+            if inputValidity == True:
+                #Arrange user input
+                userCol = userMoveInitial[0]
+                userRow = userMoveInitial[1]
+                #Convert user instructions into the chess board
+                pieceColInitial = Convert_Column(userCol)
+                pieceRowInitial = Convert_Row(userRow)
 
-        if inputValidity == True:
-            #Arrange user input
-            userCol = userMoveFinal[0]
-            userRow = userMoveFinal[1]
-            #Convert user instructions into chess board
-            pieceColFinal = Convert_Column(userCol)
-            pieceRowFinal = Convert_Row(userRow)
+
+        inputValidity = False
+
+        while inputValidity == False:
+            #Ask user the location to move the piece and validate input
+            userMoveFinal = input("Where do you want to move the piece(e4 format): ")
+            inputValidity = Check_User_Input(userMoveFinal)
+
+            if inputValidity == True:
+                #Arrange user input
+                userCol = userMoveFinal[0]
+                userRow = userMoveFinal[1]
+                #Convert user instructions into chess board
+                pieceColFinal = Convert_Column(userCol)
+                pieceRowFinal = Convert_Row(userRow)
 
         #Convert into variables for tests
         initialPiece = board[pieceRowInitial][pieceColInitial]
@@ -101,7 +113,14 @@ while gameEnd == False:
             board[pieceRowInitial][pieceColInitial] = "e"
             validMove = True
 
+            #Change turn
+            if turn == "w": turn = "b"
+            else: turn = "w"
+
     
     #Print board again
     Print_Board()
     print("")
+    #Announce who's turn it is
+    if turn == "w": print("It is white's turn")
+    else: print("It is black's turn")
